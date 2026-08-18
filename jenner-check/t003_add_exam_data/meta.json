@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_add_exam_data",
+  "source_file": "SAS Macros/add_exam_data.sas",
+  "source_blob_sha": "861067cb2290f4e2a8dc08a1a5d98ef340966928",
+  "source_commit": "97b07484a81b8eb9d934121338423858d63675e8",
+  "notes": "Macro joins spr_int.raw_regent_rct, spr_int.lookup_regent_coursecd, and spr_int.raw_state_exam_nysaa to compute each student's best exam level per subject, using PROC TRANSPOSE to pivot tall-to-wide. Mock data: 3 synthetic students with Regents exam scores (engl/geom/glob/livn course codes) and NYSAA alternate-assessment levels, matching the macro's own course-code vocabulary. The score-to-level threshold logic (55/65/79/80/85 cutoffs per subject) runs unmodified."
+}

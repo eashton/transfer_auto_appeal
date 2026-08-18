@@ -1,0 +1,55 @@
+NOTE: Option OBS changed to 100.
+NOTE: Library SPR_INT uses 1 concatenated paths.
+NOTE: Library HST uses 1 concatenated paths.
+NOTE: DATA hst.stu_v01
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: Read 3 rows from DATALINES.
+NOTE: Wrote hst.stu_v01 (3 rows, 1 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA spr_int.raw_biog_prog_union
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: Read 5 rows from DATALINES.
+NOTE: Wrote spr_int.raw_biog_prog_union (5 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MPRINT(ADD_GRADUATION_DATA):   proc sql;
+MPRINT(ADD_GRADUATION_DATA):   create table all_graduation_discharges as
+MPRINT(ADD_GRADUATION_DATA):   select t1.id, datepart(t2.disc_date) as disc_date format mmddyy10., t2.disc_code
+MPRINT(ADD_GRADUATION_DATA):   from hst.stu_v01 as t1
+MPRINT(ADD_GRADUATION_DATA):   inner join spr_int.raw_biog_prog_union as t2
+MPRINT(ADD_GRADUATION_DATA):   on t1.id = t2.id and t2.disc_code in ('26','27','28','30','47','62') and datepart(disc_date) <= '08SEP2022'd
+MPRINT(ADD_GRADUATION_DATA):   order by id, disc_date desc;
+MPRINT(ADD_GRADUATION_DATA):   quit;
+MPRINT(ADD_GRADUATION_DATA):   proc sort data = all_graduation_discharges out = latest_grad_discharge nodupkey;
+MPRINT(ADD_GRADUATION_DATA):   by id;
+MPRINT(ADD_GRADUATION_DATA):   run;
+MPRINT(ADD_GRADUATION_DATA):   proc sql;
+MPRINT(ADD_GRADUATION_DATA):   create table hst.stu_v02 as
+MPRINT(ADD_GRADUATION_DATA):   select t1.*, t2.disc_code as grad_discharge
+MPRINT(ADD_GRADUATION_DATA):   from hst.stu_v01 as t1
+MPRINT(ADD_GRADUATION_DATA):   left join latest_grad_discharge as t2
+MPRINT(ADD_GRADUATION_DATA):   on t1.id = t2.id;
+MPRINT(ADD_GRADUATION_DATA):   quit;
+NOTE: PROC SQL 
+
+NOTE: Table all_graduation_discharges created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SORT data=all_graduation_discharges
+
+NOTE: Read 2 rows from all_graduation_discharges.
+NOTE: Wrote latest_grad_discharge (2 rows, 3 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SQL 
+
+NOTE: Table hst.stu_v02 created.
+NOTE: PROC SQL statement used.
+NOTE: PROC PRINT data=hst.stu_v02
+
+NOTE: PROC PRINT completed: 3 observations printed, 2 variables

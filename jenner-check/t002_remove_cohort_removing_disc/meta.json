@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_remove_cohort_removing_disc",
+  "source_file": "SAS Macros/remove_cohort_removing_disc.sas",
+  "source_blob_sha": "14dd6b678890621acd02c9b97b449d42ac88e540",
+  "source_commit": "97b07484a81b8eb9d934121338423858d63675e8",
+  "notes": "Macro joins spr_int.raw_biog_prog_union (self-joined for discharge/transfer pairing) and spr_int.raw_nondiploma_granting_school to decide whether a student's cohort membership should be removed by a non-graduation discharge. Mock data: 5 synthetic students with discharge/admission datetimes and the macro's own discharge-code literals (08/15/10/11/26...62) plus the DOE incarceration/HSE-program DBNs named in its comments (public NYC DOE program identifiers, not individual data). Cohort-removal business logic runs unmodified."
+}

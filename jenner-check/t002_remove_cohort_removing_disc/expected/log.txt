@@ -1,0 +1,110 @@
+NOTE: Option OBS changed to 100.
+NOTE: Library SPR_INT uses 1 concatenated paths.
+NOTE: Library HST uses 1 concatenated paths.
+NOTE: DATA hst.stu_v02
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: Read 5 rows from DATALINES.
+NOTE: Wrote hst.stu_v02 (5 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA spr_int.raw_biog_prog_union
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: Read 5 rows from DATALINES.
+NOTE: Wrote spr_int.raw_biog_prog_union (5 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA spr_int.raw_nondiploma_granting_school
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: Read 2 rows from DATALINES.
+NOTE: Wrote spr_int.raw_nondiploma_granting_school (2 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   proc sql;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   create table all_discharges as
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   select t1.id, coalesce(t1.grad_dbn, t1.alt_cohort_dbn) as acc_dbn, t2.dbn as disc_dbn, t1.grad_discharge, datepart(t2.disc_date) as disc_date format mmddyy10.,
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   t2.disc_code, t2.disc_document_code, t3.dbn as transfer_dbn
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   from hst.stu_v02 as t1
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   inner join spr_int.raw_biog_prog_union as t2
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   on t1.id = t2.id and
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   mdy(9, 1, 2019) <= datepart(t2.disc_date) <= mdy(6, 30, 2022)
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   left join spr_int.raw_biog_prog_union as t3
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   on t2.id = t3.id and datepart(t2.disc_date) = datepart(t3.admission_date) and t2.dbn ^= t3.dbn;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   quit;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   proc sql;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   create table discharges_with_school_type as
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   select t1.*, t2.univ_flag as ndpl
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   from all_discharges as t1
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   left join spr_int.raw_nondiploma_granting_school as t2
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   on t1.transfer_dbn = t2.dbn;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   quit;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   data discharge_evaluation;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   set discharges_with_school_type;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if disc_code in ('08','15','10') then cohort_removing = 1;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if disc_code = '11' and disc_document_code ^= 'X' then cohort_removing = 1;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if transfer_dbn ^= ' ' and ndpl ^= 'NDPL' and transfer_dbn ^= acc_dbn then cohort_removing = 1;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if transfer_dbn in ('79X695', '79Q344', '79M921', '79M973') then cohort_removing = 1;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if transfer_dbn in ('79Q950', '79M331') then cohort_removing = 1;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if disc_code in ('26','27','28','30','47','62') then cohort_removing = .;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   run;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   proc sql;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   create table cohort_removing_discharges as
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   select distinct id, cohort_removing
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   from discharge_evaluation
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   where cohort_removing = 1;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   quit;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   proc sql;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   create table stu_with_cohort_removing as
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   select t1.*, t2.cohort_removing
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   from hst.stu_v02 as t1
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   left join cohort_removing_discharges as t2
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   on t1.id = t2.id;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   quit;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   data hst.stu_v03;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   set stu_with_cohort_removing;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if cohort_removing = 1 then alt_cohort_member = .;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   if alt_cohort_member = . and grad_cohort_member = . then delete;
+MPRINT(REMOVE_COHORT_REMOVING_DISC):   run;
+NOTE: PROC SQL 
+
+NOTE: Table all_discharges created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table discharges_with_school_type created.
+NOTE: PROC SQL statement used.
+NOTE: DATA discharge_evaluation
+
+
+NOTE: Read 5 rows from discharges_with_school_type.
+NOTE: Wrote discharge_evaluation (5 rows, 10 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table cohort_removing_discharges created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table stu_with_cohort_removing created.
+NOTE: PROC SQL statement used.
+NOTE: DATA hst.stu_v03
+
+
+NOTE: Read 5 rows from stu_with_cohort_removing.
+NOTE: Wrote hst.stu_v03 (4 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=hst.stu_v03
+
+NOTE: PROC PRINT completed: 4 observations printed, 6 variables

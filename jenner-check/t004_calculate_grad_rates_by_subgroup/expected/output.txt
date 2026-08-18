@@ -1,0 +1,16 @@
+                                           Mock graduation rates by subgroup
+
+   dbn                  supergroup                     membership_desc  grad_numerator  grad_denominator  grad_rate
+84K101  All Students                2018 Total Cohort - 4 Year Outcome               2                 4      50.0%
+84K101  Asian or Pacific Islander   2018 Total Cohort - 4 Year Outcome               .                 1          .
+84K101  Black or African American   2018 Total Cohort - 4 Year Outcome               .                 1          .
+84K101  Economic Disadvantage       2018 Total Cohort - 4 Year Outcome               1                 1     100.0%
+84K101  Hispanic or Latino          2018 Total Cohort - 4 Year Outcome               1                 1     100.0%
+84K101  Limited English Proficient  2018 Total Cohort - 4 Year Outcome               1                 1     100.0%
+84K101  Students with Disabilities  2018 Total Cohort - 4 Year Outcome               .                 1          .
+84K101  White                       2018 Total Cohort - 4 Year Outcome               1                 1     100.0%
+84K420  All Students                2018 Total Cohort - 4 Year Outcome               1                 1     100.0%
+84K420  Economic Disadvantage       2018 Total Cohort - 4 Year Outcome               1                 1     100.0%
+84K420  Hispanic or Latino          2018 Total Cohort - 4 Year Outcome               1                 1     100.0%
+84K420  Students with Disabilities  2018 Total Cohort - 4 Year Outcome               0                 0          .
+

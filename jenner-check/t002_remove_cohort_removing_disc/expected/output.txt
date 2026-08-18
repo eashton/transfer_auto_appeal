@@ -1,0 +1,8 @@
+                                Mock students after cohort-removing discharge evaluation
+
+       id  grad_dbn  alt_cohort_dbn  grad_cohort_member  alt_cohort_member  cohort_removing
+100000002  84K101                                     1                  .                1
+100000005  84K420                                     1                  .                1
+100000001  84K101                                     1                  .                .
+100000003            84K395                           .                  1                .
+
