@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_add_graduation_data",
+  "source_file": "SAS Macros/add_graduation_data.sas",
+  "source_blob_sha": "88443fdb1c13778431b007f91035f0af0f60a52e",
+  "source_commit": "97b07484a81b8eb9d934121338423858d63675e8",
+  "notes": "Macro joins spr_int.raw_biog_prog_union to find each student's most recent graduation-coded discharge on or before a fixed cutoff date (&current_FDOS), using PROC SORT NODUPKEY descending on discharge date. Mock data: 3 synthetic students with discharge datetimes and the macro's own graduation discharge-code literals (26/27/28/30/47/62). Most-recent-discharge dedup logic runs unmodified."
+}

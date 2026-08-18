@@ -1,0 +1,9 @@
+                                     Mock students with demographic subgroup flags
+
+       id               group_ethnic                   group_swd                   group_lep             group_econ
+100000001  Hispanic or Latino         Students with Disabilities  Limited English Proficient  Economic Disadvantage
+100000002  Black or African American  Students with Disabilities                              Economic Disadvantage
+100000003  White                      Students with Disabilities  Limited English Proficient  Economic Disadvantage
+100000004  Asian or Pacific Islander  Students with Disabilities                              Economic Disadvantage
+100000005  Multiracial                Students with Disabilities  Limited English Proficient  Economic Disadvantage
+

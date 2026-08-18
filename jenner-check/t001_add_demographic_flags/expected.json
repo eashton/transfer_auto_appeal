@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-18T13:45:00Z",
+  "_captured_run_id": "r_dae304c14b12415cabdb7bb00482a993",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: Table stu_with_doe_dem created.",
+    "NOTE: PROC PRINT completed: 5 observations printed, 5 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable STUDENT_ID in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

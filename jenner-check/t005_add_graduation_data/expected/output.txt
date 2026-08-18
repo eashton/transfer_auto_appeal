@@ -1,0 +1,7 @@
+                        Mock students with most-recent graduation discharge (as of current_FDOS)
+
+       id  grad_discharge
+100000001  26
+100000002  30
+100000003
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_calculate_grad_rates_by_subgroup",
+  "source_file": "SAS Macros/calculate_grad_rates_by_subgroup.sas",
+  "source_blob_sha": "10a8fe9ad05e85009a6669f0b171fdaf710ab429",
+  "source_commit": "97b07484a81b8eb9d934121338423858d63675e8",
+  "notes": "Macro has no external library dependency -- it aggregates whatever &dsn_in already carries (the output of earlier pipeline steps) into graduation rates by subgroup via a 5-way PROC SQL UNION ALL, then applies former-SWD/former-LEP inclusion rules (a subgroup counts only if it clears an N>=30 threshold or is smaller than the current-status group). Mock data: 5 synthetic students across 2 schools with ethnicity/econ/SWD/LEP subgroup flags. Aggregation and supergroup-rollup logic runs unmodified."
+}

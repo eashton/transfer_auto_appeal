@@ -1,0 +1,165 @@
+NOTE: Option OBS changed to 100.
+NOTE: Library HST uses 1 concatenated paths.
+NOTE: DATA hst.stu_v05
+
+
+NOTE: Wrote hst.stu_v05 (5 rows, 9 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   data grad_input_stu;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   set hst.stu_v05;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   where grad_cohort_member = 1;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   if grad_discharge ^= ' ' or diploma_type ^= ' ' then grad_pts = 1;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   run;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   proc sql;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   create table grad_sch_all_subgroups as
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select 	grad_dbn as dbn,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   'All Students' as subgroup_all,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   membership_desc,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) as grad_numerator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_cohort_member) as grad_denominator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) / sum(grad_cohort_member) format percent10.1 as grad_rate
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from grad_input_stu
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group by 1, 2, 3
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   union all
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select 	grad_dbn as dbn,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group_ethnic as subgroup_all,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   membership_desc,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) as grad_numerator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_cohort_member) as grad_denominator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) / sum(grad_cohort_member) format percent10.1 as grad_rate
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from grad_input_stu
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group by 1, 2, 3
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   union all
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select 	grad_dbn as dbn,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group_econ as subgroup_all,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   membership_desc,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) as grad_numerator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_cohort_member) as grad_denominator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) / sum(grad_cohort_member) format percent10.1 as grad_rate
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from grad_input_stu
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   where group_econ ^= ' '
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group by 1, 2, 3
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   union all
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select 	grad_dbn as dbn,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group_swd as subgroup_all,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   membership_desc,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) as grad_numerator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_cohort_member) as grad_denominator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) / sum(grad_cohort_member) format percent10.1 as grad_rate
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from grad_input_stu
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   where group_swd ^= ' '
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group by 1, 2, 3
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   union all
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select 	grad_dbn as dbn,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group_lep as subgroup_all,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   membership_desc,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) as grad_numerator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_cohort_member) as grad_denominator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_pts) / sum(grad_cohort_member) format percent10.1 as grad_rate
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from grad_input_stu
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   where group_lep ^= ' '
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group by 1, 2, 3
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   ;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   quit;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   proc sql;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   create table include_former_swd_data as
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select dbn, subgroup_all, membership_desc, grad_denominator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   case when grad_denominator >= 30 then 1 else . end as include_former_swd
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from Grad_sch_all_subgroups
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   where subgroup_all = 'Students with Disabilities';
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   quit;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   proc sql;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   create table include_former_lep_data as
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select t1.dbn, t1.subgroup_all, t1.membership_desc, t1.grad_denominator as current_n,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   t2.grad_denominator as former_n,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   case when t2.grad_denominator < t1.grad_denominator then 1 else . end as include_former_lep
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from Grad_sch_all_subgroups as t1
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   inner join Grad_sch_all_subgroups as t2
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   on t1.subgroup_all = 'Limited English Proficient' and
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   t2.subgroup_all = 'Former LEP' and
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   t1.dbn = t2.dbn and
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   t1.membership_desc = t2.membership_desc
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   ;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   quit;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   proc sql;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   create table all_subgrous_with_include_flags as
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select  t1.*, t2.include_former_swd, t3.include_former_lep
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from Grad_sch_all_subgroups as t1
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   left join include_former_swd_data as t2
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   on t1.dbn = t2.dbn and t1.membership_desc = t2.membership_desc
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   left join include_former_lep_data as t3
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   on t1.dbn = t3.dbn and t1.membership_desc = t3.membership_desc;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   quit;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   data subgroups_with_supergroups;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   set all_subgrous_with_include_flags;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   supergroup = subgroup_all;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   if subgroup_all = 'Former SWD' then do;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   supergroup = 'Students with Disabilities';
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   if include_former_swd = . then do;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   grad_denominator = 0;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   grad_numerator = 0;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   end;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   end;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   if subgroup_all = 'Former LEP' then do;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   supergroup = 'Limited English Proficient';
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   if include_former_lep = . then do;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   grad_denominator = 0;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   grad_numerator = 0;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   end;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   end;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   run;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   proc sql;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   create table hst.grad_rate_by_subgroup as
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   select dbn, supergroup, membership_desc,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_numerator) as grad_numerator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_denominator) as grad_denominator,
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   sum(grad_numerator) / sum(grad_denominator) as grad_rate format percent10.1
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   from subgroups_with_supergroups
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   group by 1,2, 3;
+MPRINT(CALCULATE_GRAD_RATES_BY_SUBGROUP):   quit;
+NOTE: DATA grad_input_stu
+
+
+NOTE: Read 5 rows from hst.stu_v05.
+NOTE: Wrote grad_input_stu (5 rows, 10 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table grad_sch_all_subgroups created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table include_former_swd_data created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table include_former_lep_data created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table all_subgrous_with_include_flags created.
+NOTE: PROC SQL statement used.
+NOTE: DATA subgroups_with_supergroups
+
+
+NOTE: Read 13 rows from all_subgrous_with_include_flags.
+NOTE: Wrote subgroups_with_supergroups (13 rows, 9 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table hst.grad_rate_by_subgroup created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SORT data=hst.grad_rate_by_subgroup
+
+NOTE: Read 12 rows from hst.grad_rate_by_subgroup.
+NOTE: Wrote hst.grad_rate_by_subgroup (12 rows, 6 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC PRINT data=hst.grad_rate_by_subgroup
+
+NOTE: PROC PRINT completed: 12 observations printed, 6 variables

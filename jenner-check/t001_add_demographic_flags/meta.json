@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_add_demographic_flags",
+  "source_file": "SAS Macros/add_demographic_flags.sas",
+  "source_blob_sha": "ade0c42c2649497cc8fa981098726a1baeccfe87",
+  "source_commit": "97b07484a81b8eb9d934121338423858d63675e8",
+  "notes": "Macro joins two SQL-Server-only demographic lookup tables (hst.demimmutableforstu, hst.demmutableforstu across 3 school years) by student id and classifies ethnicity/SWD/LEP/economic-disadvantage subgroups. Mock data: 5 synthetic students with synthetic 9-digit ids, ethnic codes, IEP/ELL/meal-code history for 3 years, matching the macro's own column names. Business logic (ethnic code mapping, former-vs-current SWD/LEP overwrite rules, meal-code economic flag) runs unmodified."
+}
